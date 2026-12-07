@@ -1,6 +1,5 @@
 import hashlib
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -83,6 +82,16 @@ class RestoreCheckpointsTests(unittest.TestCase):
 
         self.assertFalse(destination.exists())
 
+    def test_restore_rejects_reordered_parts_without_destination(self):
+        checkpoint, _ = self.make_checkpoint()
+        checkpoint["parts"].reverse()
+        destination = self.destination_root / "outputs" / "demo.pt"
+
+        with self.assertRaises(ValueError):
+            restore_checkpoint(self.source_root, self.destination_root, checkpoint)
+
+        self.assertFalse(destination.exists())
+
     def test_restore_refuses_to_replace_mismatched_destination(self):
         checkpoint, _ = self.make_checkpoint()
         destination = self.destination_root / "outputs" / "demo.pt"
@@ -106,6 +115,20 @@ class RestoreCheckpointsTests(unittest.TestCase):
 
         self.assertEqual(restored_path.read_bytes(), payload)
 
+    def test_restore_preserves_valid_destination_without_overwrite(self):
+        checkpoint, payload = self.make_checkpoint()
+        destination = self.destination_root / "outputs" / "demo.pt"
+        destination.parent.mkdir(parents=True)
+        destination.write_bytes(payload)
+        modified_before = destination.stat().st_mtime_ns
+
+        restored_path = restore_checkpoint(
+            self.source_root, self.destination_root, checkpoint
+        )
+
+        self.assertEqual(restored_path, destination)
+        self.assertEqual(destination.stat().st_mtime_ns, modified_before)
+
     def test_restore_rejects_destination_path_outside_root(self):
         checkpoint, _ = self.make_checkpoint(path="../outside.pt")
         outside_destination = self.root / "outside.pt"
@@ -114,6 +137,13 @@ class RestoreCheckpointsTests(unittest.TestCase):
             restore_checkpoint(self.source_root, self.destination_root, checkpoint)
 
         self.assertFalse(outside_destination.exists())
+
+    def test_verify_rejects_part_path_outside_root(self):
+        checkpoint, _ = self.make_checkpoint()
+        checkpoint["parts"][0]["path"] = "../outside.part"
+
+        with self.assertRaises(ValueError):
+            verify_checkpoint(self.source_root, checkpoint)
 
     def test_verify_mode_does_not_create_checkpoint(self):
         checkpoint, _ = self.make_checkpoint()
