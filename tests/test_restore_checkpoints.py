@@ -55,8 +55,10 @@ class RestoreCheckpointsTests(unittest.TestCase):
             self.source_root, self.destination_root, checkpoint
         )
 
-        self.assertEqual(
-            restored_path, self.destination_root / "outputs" / "demo.pt"
+        self.assertTrue(
+            restored_path.samefile(
+                self.destination_root / "outputs" / "demo.pt"
+            )
         )
         self.assertEqual(restored_path.read_bytes(), payload)
 
@@ -126,7 +128,7 @@ class RestoreCheckpointsTests(unittest.TestCase):
             self.source_root, self.destination_root, checkpoint
         )
 
-        self.assertEqual(restored_path, destination)
+        self.assertTrue(restored_path.samefile(destination))
         self.assertEqual(destination.stat().st_mtime_ns, modified_before)
 
     def test_restore_rejects_destination_path_outside_root(self):
