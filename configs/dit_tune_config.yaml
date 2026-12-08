@@ -43,13 +43,13 @@ output_base: './outputs'
 
 
 # Pretrained checkpoints (VAE / OCR / Style / DiT)
-vae_model_path: './outputs/ink_vae_03_14_02_12/ckpt/vae_epoch_100.pt'
-dit_resume_ckpt: './outputs/ink_dit_03_14_13_59/ckpt/dit_epoch_1000.pt'
+vae_model_path: './outputs/ink_vae_11_01_10_38/ckpt/vae_epoch_100.pt'
+dit_resume_ckpt: './outputs/ink_dit_11_13_10_23/ckpt/dit_epoch_1000.pt'
 
 # Training configuration
 tune_vae: ''
-train_batch_size: 90
-val_batch_size: 200
+train_batch_size: 32
+val_batch_size: 32
 num_epochs: 1
 val_every: 1
 save_every: 1
