@@ -42,12 +42,12 @@ writer_file: './datas/meta/selected_400_100.json'
 output_base: './outputs/diffink_val'
 
 # Resume checkpoints
-vae_model_path: './outputs/ink_vae_03_14_02_12/ckpt/vae_epoch_100.pt'
-dit_resume_ckpt: './outputs/ink_dit_tune_03_21_13_37/ckpt/dit_epoch_1.pt'
+vae_model_path: './outputs/ink_vae_11_01_10_38/ckpt/vae_epoch_100.pt'
+dit_resume_ckpt: './outputs/ink_dit_tune_11_15_21_31/ckpt/dit_epoch_1.pt'
 
 # Training configuration
-train_batch_size: 64
-val_batch_size: 1000
+train_batch_size: 32
+val_batch_size: 32
 num_epochs: 1000
 val_every: 50
 save_every: 50
