@@ -1,9 +1,5 @@
 # Diffusion_course_demo
 
-> Course: [Course Name]  
-> Author: [Your Name / Student ID]  
-> Purpose: Course assignment, learning, and reproducibility study.
-
 ## Overview
 
 This repository is a course-project reproduction and demo implementation
