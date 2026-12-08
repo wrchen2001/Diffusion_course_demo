@@ -37,8 +37,8 @@ ctc_weight: 1.0
 style_weight: 0.1
 
 # Training configuration
-train_batch_size: 70
-val_batch_size: 64
+train_batch_size: 32
+val_batch_size: 32
 num_epochs: 100
 val_every: 50
 save_every: 20
