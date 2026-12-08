@@ -45,8 +45,8 @@ output_base: './outputs'
 vae_model_path: './outputs/ink_vae_11_01_10_38/ckpt/vae_epoch_100.pt'
 
 # Training hyperparameters
-train_batch_size: 90
-val_batch_size: 100
+train_batch_size: 32
+val_batch_size: 32
 num_epochs: 1000
 val_every: 200
 save_every: 200
